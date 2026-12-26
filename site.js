@@ -49,7 +49,7 @@ if(one('#ranking')){
  let data=usable(snapshot)?snapshot:null,mode='popular',offline=false
  function basis(){
   const stale=data&&Date.now()-Date.parse(data.windows[2])>48*3600000
-  const label=data?.[mode].length?labels[mode]+' 점수':'집계 대기'
+  const label=data?.[mode].length?labels[mode]+' 점수':'자료 부족'
   one('#basis').textContent='HF 텍스트·멀티모달 · '+label+(data?' · '+data.date:'')+
    (offline?' · 저장본':stale?' · 갱신 지연':'')
  }
@@ -118,12 +118,16 @@ if(one('#ranking')){
    button.title=i.id
    button.setAttribute('aria-haspopup','dialog')
    button.setAttribute('aria-controls','rank-detail')
-   button.setAttribute('aria-label',i.rank+'위 '+i.name+' '+i.score.toFixed(2)+'점 · 순위 근거 보기')
+   button.setAttribute('aria-description',i.rank+'위 · 순위 근거 보기')
    if(i.name.length>20)name.className='long-name'
    name.append(i.name,element('em',i.id.split('/')[0]))
    const points=element('small',i.score.toFixed(2)+'점')
    const movement=i.new?'신규':i.change==null?'':i.change===0?'유지':(i.change>0?'▲ ':'▼ ')+Math.abs(i.change)
-   if(movement)points.append(element('b',movement))
+   if(movement){
+    const mark=element('b',movement)
+    mark.className=i.new||i.change>0?'up':i.change<0?'downrank':'steady'
+    points.append(mark)
+   }
    button.append(name,points)
    button.onclick=()=>detail(i)
    li.append(button)
