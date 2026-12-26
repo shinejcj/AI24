@@ -35,7 +35,7 @@ if(one('#ranking')){
  const time=t=>new Date(Date.parse(t)+9*3600000).toISOString().slice(0,19).replace('T',' ')
  const hf='https://huggingface.co/'
  const dataset=hf+'datasets/modelpulse/model-pulse-data'
- const validId=s=>typeof s==='string'&&/^[\w-][\w.-]*\/[\w-][\w.-]*$/.test(s)
+ const validId=s=>typeof s==='string'&&!s.includes('..')&&/^[\w-][\w.-]*\/[\w-][\w.-]*$/.test(s)
  function usable(d){
   return d?.version==='hf-daily-v2'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Number.isFinite(Date.parse(d.checked))&&
    Array.isArray(d.windows)&&d.windows.length===3&&d.windows.every((t,i)=>Number.isFinite(Date.parse(t))&&(!i||Date.parse(t)>Date.parse(d.windows[i-1])))&&
@@ -57,6 +57,90 @@ if(one('#ranking')){
   const el=document.createElement(tag)
   if(text!=null)el.textContent=text
   return el
+ }
+ const dayMs=86400000
+ function historyFor(row){
+  const snapshots=new Map(),end=Date.parse(data.date)
+  if(!Array.isArray(data.history)||data.history.length>30)return snapshots
+  for(const point of data.history){
+   if(!point||!/^\d{4}-\d\d-\d\d$/.test(point.date)||!Number.isFinite(Date.parse(point.date)))continue
+   const stamp=Date.parse(point.date),rows=point[mode],depth=point[mode+'Depth']
+   if(stamp>end||stamp<=end-30*dayMs||snapshots.has(stamp)||!/^[0-9a-f]{40}$/.test(point.revision)||
+      !Array.isArray(point.windows)||point.windows.length!==3||!Number.isFinite(Date.parse(point.windows[2]))||
+      time(point.windows[2]).slice(0,10)!==point.date||!Number.isInteger(depth)||depth<5||depth>20||
+      !Array.isArray(rows)||rows.length>5||new Set(rows.map(r=>r?.rank)).size!==rows.length||
+      !rows.every(r=>r&&validId(r.id)&&validId(r.source)&&Number.isInteger(r.rank)&&r.rank>0&&r.rank<=depth&&
+        Number.isFinite(r.score)&&r.score>0&&r.score<=100&&Number.isSafeInteger(r.downloads)&&r.downloads>=100&&
+        Number.isSafeInteger(r.likes)&&r.likes>=3))continue
+   const matches=rows.filter(r=>r.id.toLowerCase()===row.id.toLowerCase())
+   if(matches.length>1)continue
+   const model=matches[0]
+   if(stamp===end&&(point.revision!==data.revision||!model||['score','rank','downloads','likes','source'].some(k=>model[k]!==row[k])))continue
+   snapshots.set(stamp,{model,depth,revision:point.revision})
+  }
+  return snapshots
+ }
+ function history(row){
+  const section=one('#rank-history')
+  if(!section)return
+  const days=historyFor(row),end=Date.parse(data.date)
+  section.hidden=!days.has(end)
+  if(section.hidden)return
+  const heading=one('#history-label'),range=one('#history-range'),content=one('#history-list')
+  const buttons=all('#rank-history [data-days]'),expand=one('#history-more')
+  const stamp=t=>new Date(t).toISOString().slice(0,10)
+  const short=t=>stamp(t).slice(5).replace('-','.')
+  heading.textContent=labels[mode]+' 이력'
+  function draw(period,full=false){
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.days)===period)))
+   const start=end-(period-1)*dayMs
+   const dates=[...days.keys()].filter(d=>d>=start).sort((a,b)=>b-a)
+   const ranks=dates.map(d=>days.get(d).model?.rank).filter(Boolean)
+   const best=ranks.length?' · 최고 '+Math.min(...ranks)+'위':''
+   range.textContent=short(start)+' – '+short(end)+' · '+dates.length+'일 집계'+best
+   content.replaceChildren()
+   let cursor=end
+   function missing(first,last){
+    const count=1+Math.round((last-first)/dayMs)
+    if(count<1)return
+    const li=element('li',(count===1?short(first):short(first)+' – '+short(last))+' 기록 없음')
+    li.className='history-gap'
+    content.append(li)
+   }
+   for(const date of (full?dates:dates.slice(0,5))){
+    missing(date+dayMs,cursor)
+    cursor=date-dayMs
+    const {model,depth,revision}=days.get(date)
+    const tr=element('li'),a=element('a',short(date))
+    a.href=dataset+'/tree/'+revision+'/series'
+    a.setAttribute('aria-label',stamp(date)+' 일간 원자료')
+    tr.append(a)
+    if(model){
+     const rank=element('b',model.rank+'위'),bar=element('meter')
+     bar.min=0;bar.max=100;bar.value=model.score
+     bar.setAttribute('aria-hidden','true')
+     tr.append(rank,bar,element('span',model.score.toFixed(2)+'점'))
+     if(model.source!==row.source){
+      const other=element('a','집계 모델 · '+model.source)
+      other.href=hf+model.source
+      other.className='history-origin'
+      tr.append(other)
+     }
+    }else{
+     const note=element('span','집계 '+depth+'위 안에 없음')
+     note.className='history-out'
+     tr.append(note)
+    }
+    content.append(tr)
+   }
+   if(full||dates.length<=5)missing(start,cursor)
+   expand.hidden=dates.length<=5
+   expand.textContent=full?'최근 5일만 보기':'나머지 '+(dates.length-5)+'일 보기'
+   expand.setAttribute('aria-expanded',String(full))
+   expand.onclick=()=>draw(period,!full)
+  }
+  for(const b of buttons)b.onclick=()=>draw(Number(b.dataset.days))
+  draw(7)
  }
  function detail(row){
   const hot=mode==='trending'
@@ -101,6 +185,7 @@ if(one('#ranking')){
   link('원본 통계 ↗',hf+'datasets/cfahlgren1/hub-stats')
   const article=stories.find(a=>a.id===row.id)
   if(article)link(article.title,article.href)
+  history(row)
   dialog.querySelector('details').open=false
   dialog.showModal()
   dialog.scrollTop=0
