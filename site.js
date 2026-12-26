@@ -27,23 +27,36 @@ if(one('.stage')){
  box.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(slide+(e.key==='ArrowLeft'?-1:1));buttons[slide].focus()}}
 }
 if(one('#ranking')){
- fetch(document.body.dataset.root+'models.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
- function show(mode){
- const hot=mode==='trending'
- const items=data[mode].slice(0,5).map(i=>{
- const li=document.createElement('li'),a=document.createElement('a'),name=document.createElement('span'),value=document.createElement('small')
- if(!i.url.startsWith('https://huggingface.co/'))throw Error()
- a.href=i.url;name.textContent=i.name;a.title=i.id;value.textContent=hot?i.trendingScore+'점':Math.round(i.downloads/10000).toLocaleString()+'만'
- a.append(name,value);li.append(a);return li
- })
- if(!items.length)return
- one('#ranking').replaceChildren(...items)
- one('#basis').textContent=(hot?'HF 트렌딩 점수':'HF 최근 30일 다운로드')+' · '+data.date
- for(const btn of all('[data-list]'))btn.setAttribute('aria-pressed',String(btn.dataset.list===mode))
+ let data=JSON.parse(one('#model-snapshot').textContent),mode='popular'
+ function show(next){
+  const hot=next==='trending'
+  const items=data[next].slice(0,5).map(i=>{
+   const li=document.createElement('li'),a=document.createElement('a'),name=document.createElement('span')
+   const owner=document.createElement('em'),value=document.createElement('small')
+   a.href=i.url;a.title=i.id
+   owner.textContent=i.id.split('/')[0]
+   if(i.name.length>20)name.className='long-name'
+   name.append(i.name,owner)
+   value.textContent=hot?i.trendingScore+'점':Math.round(i.downloads/10000).toLocaleString('ko-KR')+'만'
+   a.append(name,value);li.append(a);return li
+  })
+  mode=next
+  one('#ranking').replaceChildren(...items)
+  one('#basis').textContent=(hot?'허깅페이스 트렌딩 점수':'최근 30일 다운로드')+' · '+data.date
+  for(const btn of all('[data-list]'))btn.setAttribute('aria-pressed',String(btn.dataset.list===mode))
  }
- show('popular')
  for(const btn of all('[data-list]'))btn.onclick=()=>show(btn.dataset.list)
- }).catch(()=>{one('[data-list=trending]').disabled=true;one('#basis').append(' · 저장본')})
+ fetch(document.body.dataset.root+'models.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(latest=>{
+  if(!latest||!(Date.parse(latest.checked)>Date.parse(data.checked)))return
+  for(const key of ['popular','trending']){
+   if(!Array.isArray(latest[key])||latest[key].length<5)return
+   for(const item of latest[key].slice(0,5)){
+    if(typeof item.id!=='string'||typeof item.name!=='string'||item.url!=='https://huggingface.co/'+item.id||
+     !Number.isFinite(item.downloads)||!Number.isFinite(item.trendingScore))return
+   }
+  }
+  data=latest;show(mode)
+ }).catch(()=>{}) // 수신 실패 시 확인 날짜가 있는 두 순위를 그대로 유지
 }
 const form=one('form[role=search]')
 if(form){
