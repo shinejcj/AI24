@@ -169,16 +169,3 @@ if(form){
  form.elements.q.value=new URLSearchParams(location.search).get('q')||''
  form.oninput=filter;filter()
 }
-if(one('#prefs')){
- const rows=all('#results .row'),fields=all('#prefs input')
- let selected=[]
- try{selected=JSON.parse(localStorage.getItem('prefs')||'[]')}catch{}
- fields.forEach(f=>f.checked=selected.includes(f.value))
- const sort=()=>{
- const choices=fields.filter(f=>f.checked).map(f=>f.value)
- save('prefs',JSON.stringify(choices))
- const score=r=>choices.filter(c=>r.dataset.tags.includes(c)).length
- one('#results').replaceChildren(...rows.slice().sort((a,b)=>score(b)-score(a)))
- }
- one('#prefs').onchange=sort;one('#clear').onclick=()=>{fields.forEach(f=>f.checked=false);sort()};sort()
-}
