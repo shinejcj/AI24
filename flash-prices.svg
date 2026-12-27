@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-labelledby="title">
+<title id="title">100만 토큰 출력 비중에 따른 제미나이 API 예상 요금</title>
+<defs>
+ <linearGradient id="blue"><stop stop-color="#6fcefa"/><stop offset="1" stop-color="#81eee6"/></linearGradient>
+ <linearGradient id="navy" x2="1" y2=".15"><stop stop-color="#132c47"/><stop offset="1" stop-color="#131e37"/></linearGradient>
+ <pattern id="tick" width="40" height="24" patternUnits="userSpaceOnUse"><path d="M.5 0V24" stroke="#689abb" stroke-opacity=".24" stroke-dasharray="3 5"/></pattern>
+</defs>
+<rect width="840" height="340" fill="url(#navy)"/>
+<rect x="231" y="97" width="390" height="205" fill="url(#tick)"/>
+<g font-family="Arial,sans-serif" font-weight="bold" fill="#e4f5ff">
+ <text x="39" y="69" font-size="41">100만 토큰당 예상 요금</text>
+ <g font-size="39"><text x="38" y="163">출력 10%</text><text x="38" y="265">출력 50%</text></g>
+ <path d="M240 149H408M240 251H600" stroke="url(#blue)" stroke-width="38"/>
+ <path d="M240 103V295" stroke="#9dc3db" stroke-width="2"/>
+ <g font-size="54" letter-spacing="-1"><text x="631" y="166">$2.10</text><text x="631" y="268" fill="#89efe8">$4.50</text></g>
+</g></svg>
