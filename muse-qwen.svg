@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<defs>
+ <radialGradient id="sky" cx=".72" cy=".22" r=".79"><stop stop-color="#363d84"/><stop offset=".6" stop-color="#101a43"/><stop offset="1" stop-color="#080c21"/></radialGradient>
+ <linearGradient id="orange" x1=".82" y1=".12" x2=".05" y2=".33"><stop stop-color="#fff8ab"/><stop offset=".3" stop-color="#ff7f41"/><stop offset=".55" stop-color="#ff433b"/><stop offset="1" stop-color="#d32555" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="ice"><stop stop-color="#4aa4ff" stop-opacity=".12"/><stop offset=".72" stop-color="#83fff9"/><stop offset="1" stop-color="#297fff"/></linearGradient>
+ <linearGradient id="heart" x2=".6" y2="1"><stop stop-color="#fff6b0"/><stop offset=".23" stop-color="#ff9e63"/><stop offset=".56" stop-color="#ff513e"/><stop offset="1" stop-color="#e81443"/></linearGradient>
+ <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="5" cy="10" r="1" fill="#d6f1ff" opacity=".25"/></pattern>
+ <path id="shape" d="M0 83C-21 67-101 16-101-40C-101-97-36-111 0-64C37-111 101-97 101-40C101 16 21 67 0 83Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v600H0z"/><path fill="url(#dots)" d="M0 0h800v600H0z"/>
+<g fill="none" opacity=".88"><path d="M-90 265 C240 124 321 577 851 -107" stroke="url(#orange)" stroke-width="2.5"/><path d="M-90 220 C212 121 449 571 890 105" stroke="url(#ice)" stroke-width="2"/>
+<path d="M-90 270 C240 129 321 580 851 -103" stroke="url(#orange)" stroke-width="1"/><path d="M-90 225 C212 126 449 576 890 111" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 275 C240 134 321 583 851 -99" stroke="url(#orange)" stroke-width="1"/><path d="M-90 230 C212 131 449 581 890 117" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 280 C240 139 321 586 851 -95" stroke="url(#orange)" stroke-width="1"/><path d="M-90 235 C212 136 449 586 890 123" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 285 C240 144 321 589 851 -91" stroke="url(#orange)" stroke-width="1"/><path d="M-90 240 C212 141 449 591 890 129" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 290 C240 149 321 592 851 -87" stroke="url(#orange)" stroke-width="2.5"/><path d="M-90 245 C212 146 449 596 890 135" stroke="url(#ice)" stroke-width="2"/>
+<path d="M-90 295 C240 154 321 595 851 -83" stroke="url(#orange)" stroke-width="1"/><path d="M-90 250 C212 151 449 601 890 141" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 300 C240 159 321 598 851 -79" stroke="url(#orange)" stroke-width="1"/><path d="M-90 255 C212 156 449 606 890 147" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 305 C240 164 321 601 851 -75" stroke="url(#orange)" stroke-width="1"/><path d="M-90 260 C212 161 449 611 890 153" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 310 C240 169 321 604 851 -71" stroke="url(#orange)" stroke-width="1"/><path d="M-90 265 C212 166 449 616 890 159" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 315 C240 174 321 607 851 -67" stroke="url(#orange)" stroke-width="2.5"/><path d="M-90 270 C212 171 449 621 890 165" stroke="url(#ice)" stroke-width="2"/>
+<path d="M-90 320 C240 179 321 610 851 -63" stroke="url(#orange)" stroke-width="1"/><path d="M-90 275 C212 176 449 626 890 171" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 325 C240 184 321 613 851 -59" stroke="url(#orange)" stroke-width="1"/><path d="M-90 280 C212 181 449 631 890 177" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 330 C240 189 321 616 851 -55" stroke="url(#orange)" stroke-width="1"/><path d="M-90 285 C212 186 449 636 890 183" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 335 C240 194 321 619 851 -51" stroke="url(#orange)" stroke-width="1"/><path d="M-90 290 C212 191 449 641 890 189" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 340 C240 199 321 622 851 -47" stroke="url(#orange)" stroke-width="2.5"/><path d="M-90 295 C212 196 449 646 890 195" stroke="url(#ice)" stroke-width="2"/>
+<path d="M-90 345 C240 204 321 625 851 -43" stroke="url(#orange)" stroke-width="1"/><path d="M-90 300 C212 201 449 651 890 201" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 350 C240 209 321 628 851 -39" stroke="url(#orange)" stroke-width="1"/><path d="M-90 305 C212 206 449 656 890 207" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 355 C240 214 321 631 851 -35" stroke="url(#orange)" stroke-width="1"/><path d="M-90 310 C212 211 449 661 890 213" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 360 C240 219 321 634 851 -31" stroke="url(#orange)" stroke-width="1"/><path d="M-90 315 C212 216 449 666 890 219" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 365 C240 224 321 637 851 -27" stroke="url(#orange)" stroke-width="2.5"/><path d="M-90 320 C212 221 449 671 890 225" stroke="url(#ice)" stroke-width="2"/>
+<path d="M-90 370 C240 229 321 640 851 -23" stroke="url(#orange)" stroke-width="1"/><path d="M-90 325 C212 226 449 676 890 231" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 375 C240 234 321 643 851 -19" stroke="url(#orange)" stroke-width="1"/><path d="M-90 330 C212 231 449 681 890 237" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 380 C240 239 321 646 851 -15" stroke="url(#orange)" stroke-width="1"/><path d="M-90 335 C212 236 449 686 890 243" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 385 C240 244 321 649 851 -11" stroke="url(#orange)" stroke-width="1"/><path d="M-90 340 C212 241 449 691 890 249" stroke="url(#ice)" stroke-width="0.9"/>
+<path d="M-90 390 C240 249 321 652 851 -7" stroke="url(#orange)" stroke-width="2.5"/><path d="M-90 345 C212 246 449 696 890 255" stroke="url(#ice)" stroke-width="2"/></g>
+<g transform="translate(548 161) rotate(14)">
+ <use href="#shape" transform="translate(-7 16)" fill="#a70c46" stroke="#ff3963" stroke-width="2"/>
+ <use href="#shape" fill="url(#heart)" stroke="#ffbc8d" stroke-width="3"/>
+ <path d="M-85 -35C-86 -65-59 -86-31 -70" fill="none" stroke="#fffcdb" stroke-linecap="round" stroke-width="9"/>
+</g>
+<g fill="#fffceb"><path transform="translate(418 155) scale(1)" d="M0-27Q2-3 22 0Q2 2 0 27Q-2 2-22 0Q-2-3 0-27Z"/><path transform="translate(637 74) scale(0.66)" d="M0-27Q2-3 22 0Q2 2 0 27Q-2 2-22 0Q-2-3 0-27Z"/><path transform="translate(596 243) scale(0.88)" d="M0-27Q2-3 22 0Q2 2 0 27Q-2 2-22 0Q-2-3 0-27Z"/><path transform="translate(659 173) scale(0.38)" d="M0-27Q2-3 22 0Q2 2 0 27Q-2 2-22 0Q-2-3 0-27Z"/><path transform="translate(363 222) scale(0.52)" d="M0-27Q2-3 22 0Q2 2 0 27Q-2 2-22 0Q-2-3 0-27Z"/></g>
+</svg>

@@ -36,7 +36,7 @@ if(one('#ranking')){
  const hf='https://huggingface.co/'
  const dataset=hf+'datasets/modelpulse/model-pulse-data'
  const validId=s=>typeof s==='string'&&!s.includes('..')&&/^[\w-][\w.-]*\/[\w-][\w.-]*$/.test(s)
- function usable(d){
+ function usableCore(d){
   return d?.version==='hf-daily-v2'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Number.isFinite(Date.parse(d.checked))&&
    Array.isArray(d.windows)&&d.windows.length===3&&d.windows.every((t,i)=>Number.isFinite(Date.parse(t))&&(!i||Date.parse(t)>Date.parse(d.windows[i-1])))&&
    Number.isSafeInteger(d.sample)&&d.sample>0&&/^[a-f0-9]{40}$/i.test(d.revision)&&
@@ -45,12 +45,62 @@ if(one('#ranking')){
     Number.isFinite(r.score)&&r.score>0&&r.score<=100&&Number.isFinite(r.coverage)&&r.downloads>=100&&r.likes>=3&&Number.isSafeInteger(r.downloads)&&Number.isSafeInteger(r.likes)&&
     [r.priorDownloads,r.priorLikes,r.change].every(n=>n===null||Number.isSafeInteger(n))))
  }
+ const filterBox=one('.field-select'),filters=all('[data-field]'),mix=one('.interest-switch')
+ const fieldNames={'text-generation':'텍스트 생성','image-text-to-text':'멀티모달'}
+ let field='all',combined=false
+ function subset(d,id){return d?.fields?.find?.(s=>s?.id===id)}
+ function current(){return field==='all'?data:subset(data,field)}
+ function selection(){return combined?'복합 급상승':(field==='all'?'':fieldNames[field]+' ')+labels[mode]}
+ function verifyExtra(d){
+  if(!d.scope&&!d.fields&&!d.interest)return true
+  if(d.scope?.version!=='attention-v1'||!Array.isArray(d.fields)||d.fields.length!==2||!Array.isArray(d.interest))return false
+  const valid=rows=>Array.isArray(rows)&&(rows.length===0||(rows.length===5&&usableCore({...d,popular:rows,trending:rows})))
+  return Object.keys(fieldNames).every(id=>{
+   const s=subset(d,id)
+   return s&&Number.isSafeInteger(s.sample)&&s.sample>0&&['popular','trending'].every(m=>
+    Number.isSafeInteger(s[m+'Count'])&&s[m+'Count']>=0&&valid(s[m])&&s[m].length===(s[m+'Count']>=5?5:0))
+  })&&valid(d.interest)&&d.interest.every(r=>r.coverage===75&&Number.isInteger(r.hfRank)&&Number.isFinite(r.hfScore))
+ }
+ function reactions(row){
+  const block=one('#rank-reactions'),box=one('#reaction-sources')
+  box.replaceChildren()
+  const channels=data.scope?.channels
+  for(const [key,name] of [['mentions','Hacker News'],['github','GitHub · llama.cpp']]){
+   const src=channels?.[key],item=src?.rows?.[row.id]
+   if(!item&&channels){
+    const line=element('div');line.append(element('span',name),element('strong','자료 미확인'));box.append(line);continue
+   }
+   if(!item||!Number.isSafeInteger(item.today)||!Number.isSafeInteger(item.prior)||item.today<0||item.prior<0)continue
+   let url
+   try{url=new URL(item.url)}catch{continue}
+   if(url.protocol!=='https:'||url.username||url.password||
+     !(key==='github'?url.hostname==='github.com'&&url.pathname.startsWith('/ggml-org/llama.cpp/'):
+     ['hn.algolia.com','news.ycombinator.com'].includes(url.hostname)))continue
+   const line=element('div'),a=element('a',name+' ↗')
+   a.href=url.href
+   line.append(a,element('strong',fmt(item.prior)+'명 → '+fmt(item.today)+'명'))
+   box.append(line)
+   one('#rank-window').append(element('p',name+' 확인 '+time(src.checked)))
+  }
+  block.hidden=!box.childElementCount
+  if(!block.hidden)box.append(element('p','전일 → 이번 집계. 모델별로 같은 작성자는 구간에 한 번만 셉니다. 0명은 조사 범위 내 언급이 없었다는 뜻입니다.'))
+ }
+ const usable=d=>usableCore(d)&&verifyExtra(d)
  const snapshot=JSON.parse(one('#model-snapshot').textContent)
  let data=usable(snapshot)?snapshot:null,mode='popular',offline=false
  function basis(){
   const stale=data&&Date.now()-Date.parse(data.windows[2])>48*3600000
-  const label=data?.[mode].length?labels[mode]+' 점수':'자료 부족'
-  one('#basis').textContent='HF 텍스트·멀티모달 · '+label+(data?' · '+data.date:'')+
+  const lead=one('#rank-headline'),top=data?.interest?.[0]
+  if(lead&&data){
+   const primary=top||data.trending[0]
+   lead.textContent=data.date.slice(5).replace('-','.')+(top?' 복합':' HF')+' 급상승 1위 · '+primary.name
+   lead.onclick=()=>{
+    combined=!!top;field='all';show('trending')
+    list.querySelector('button')?.focus({preventScroll:true})
+   }
+  }
+  const label=combined?'복합 관심도 · '+data.scope.count+'개 비교':field==='all'?'HF 텍스트·멀티모달':fieldNames[field]+' · 후보 '+current()[mode+'Count']+'개'
+  one('#basis').textContent=label+(data?' · '+data.date:'')+
    (offline?' · 저장본':stale?' · 갱신 지연':'')
  }
  function element(tag,text){
@@ -83,6 +133,7 @@ if(one('#ranking')){
  function history(row){
   const section=one('#rank-history')
   if(!section)return
+  if(combined||field!=='all'){section.hidden=true;return}
   const days=historyFor(row),end=Date.parse(data.date)
   section.hidden=!days.has(end)
   if(section.hidden)return
@@ -144,10 +195,10 @@ if(one('#ranking')){
  }
  function detail(row){
   const hot=mode==='trending'
-  one('#rank-status').textContent=labels[mode]+' '+row.rank+'위 · '+row.score.toFixed(2)+'점'
+  one('#rank-status').textContent=selection()+' '+row.rank+'위 · '+row.score.toFixed(2)+'점'
   one('#rank-name').textContent=row.name
   const delta=row.change
-  one('#rank-change').textContent=delta!=null?
+  one('#rank-change').textContent=combined?'HF 급상승 '+row.hfRank+'위 · '+row.hfScore.toFixed(2)+'점':delta!=null?
    '전일 '+(row.rank+delta)+'위 · '+(delta===0?'순위 유지':Math.abs(delta)+'계단 '+(delta>0?'상승':'하락')):
    row.new===true?'상위 20위 신규 진입':'전일 순위 미확인'
   const metrics=one('#rank-metrics')
@@ -158,11 +209,14 @@ if(one('#ranking')){
    tr.append(th,element('td',fmt(now)),element('td',fmt(prior)),element('td',signed(prior==null?null:now-prior)))
    metrics.append(tr)
   }
-  one('#rank-reason').textContent=hot?
+  one('#rank-reason').textContent=combined?
+   '전일 대비 증가분을 보정한 뒤 다운로드 25, 좋아요 20, 소셜 20, GitHub 10의 비율로 합산했습니다. 감소한 지표는 0점입니다.':hot?
    '하루 다운로드 증가분과 좋아요 순증이 전날보다 모두 커졌습니다. 보정한 증가율을 25 대 20으로 반영했습니다.':
    '하루 다운로드 증가분과 좋아요 순증을 로그로 보정해 각각 40%, 60% 반영했습니다.'
-  one('#rank-sample').textContent='HF 텍스트 생성·멀티모달 모델 '+fmt(data.sample)+'개 표본. '+(hot?
-   '소셜·GitHub 자료가 부족해 관심도 배점 75점 중 '+fmt(row.coverage)+'점에 해당하는 두 지표만 사용했습니다.':
+  one('#rank-sample').textContent=combined?
+   'HF 급상승 '+data.scope.candidates+'개 중 두 출처를 대조한 '+data.scope.count+'개를 비교했습니다. 일부 공개 토론만 반영한 제한적 표본입니다.':
+   'HF '+(field==='all'?'텍스트 생성·멀티모달':fieldNames[field])+' 모델 '+fmt(current().sample)+'개 표본. '+(hot?
+   'HF 두 지표만으로 순위를 냈습니다. 소셜과 GitHub를 함께 계산한 순위는 별도로 표시합니다.':
    '다운로드와 좋아요로 추정한 관심도입니다. 전체 이용자 수나 성능을 뜻하지 않습니다.')
   const [start,prev,end]=data.windows.map(time)
   const source=validId(row.source)?row.source:row.id
@@ -185,6 +239,7 @@ if(one('#ranking')){
   link('원본 통계 ↗',hf+'datasets/cfahlgren1/hub-stats')
   const article=stories.find(a=>a.id===row.id)
   if(article)link(article.title,article.href)
+  reactions(row)
   history(row)
   dialog.querySelector('details').open=false
   dialog.showModal()
@@ -197,7 +252,17 @@ if(one('#ranking')){
  }
  function show(next){
   mode=next
-  const items=(data?.[mode]||[]).slice(0,5).map(i=>{
+  if(!subset(data,field))field='all'
+  filterBox.hidden=!data?.fields
+  filterBox.classList.toggle('mixed',combined)
+  for(const btn of filters)btn.hidden=combined
+  mix.hidden=!data?.scope
+  mix.setAttribute('aria-pressed',String(combined))
+  mix.innerHTML=combined?'전체 급상승으로 돌아가기 <span aria-hidden="true">↩</span>':'소셜·GitHub 관심도 <span aria-hidden="true">→</span>'
+  for(const btn of filters)btn.setAttribute('aria-pressed',String(!combined&&btn.dataset.field===field))
+  if(combined)list.setAttribute('data-mix','')
+  else list.removeAttribute('data-mix')
+  const items=(combined?data.interest:(current()?.[mode]||[])).slice(0,5).map(i=>{
    const li=element('li'),button=element('button'),name=element('span')
    button.type='button'
    button.title=i.id
@@ -207,7 +272,7 @@ if(one('#ranking')){
    if(i.name.length>20)name.className='long-name'
    name.append(i.name,element('em',i.id.split('/')[0]))
    const points=element('small',i.score.toFixed(2)+'점')
-   const movement=i.new?'신규':i.change==null?'':i.change===0?'유지':(i.change>0?'▲ ':'▼ ')+Math.abs(i.change)
+   const movement=combined?'HF '+i.hfRank+'위':i.new?'신규':i.change==null?'':i.change===0?'유지':(i.change>0?'▲ ':'▼ ')+Math.abs(i.change)
    if(movement){
     const mark=element('b',movement)
     mark.className=i.new||i.change>0?'up':i.change<0?'downrank':'steady'
@@ -218,20 +283,32 @@ if(one('#ranking')){
    li.append(button)
    return li
   })
-  if(!items.length)items.push(element('li','집계할 자료가 충분하지 않습니다.'))
+  if(!items.length){
+   const li=element('li')
+   li.className='withheld'
+   const reason=combined?'두 출처에서 비교 가능한 표본이 부족합니다.':field!=='all'?'후보 '+current()[mode+'Count']+'개 · 5개부터 순위를 공개합니다.':'집계할 자료가 충분하지 않습니다.'
+   li.append(element('strong',selection()+' 집계 보류'),element('p',reason))
+   items.push(li)
+  }
   list.replaceChildren(...items)
-  list.setAttribute('aria-label',labels[mode])
+  list.setAttribute('aria-label',selection())
   basis()
   for(const btn of tabs){
    btn.disabled=!data?.[btn.dataset.list].length
-   btn.setAttribute('aria-pressed',String(btn.dataset.list===mode))
+   btn.setAttribute('aria-pressed',String(!combined&&btn.dataset.list===mode))
   }
  }
- for(const btn of tabs)btn.onclick=()=>show(btn.dataset.list)
- show(data&&!data.popular.length&&data.trending.length?'trending':'popular')
+ for(const btn of tabs)btn.onclick=()=>{combined=false;show(btn.dataset.list)}
+ for(const btn of filters)btn.onclick=()=>{field=btn.dataset.field;combined=false;show(mode)}
+ mix.onclick=()=>{combined=!combined;field='all';show('trending')}
+ combined=location.hash==='#interest'&&!!data?.scope
+ show(combined?'trending':'popular')
  fetch(document.body.dataset.root+'models.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(latest=>{
   if(!usable(latest)||(!latest.popular.length&&!latest.trending.length))throw Error()
-  if(data&&(latest.date<data.date||Date.parse(latest.checked)<=Date.parse(data.checked)))return
+  const freshness=d=>Object.keys(d.scope?.channels||{}).length*100+(d.scope?.matched||0)
+  if(data&&(latest.date<data.date||(latest.date===data.date&&Date.parse(latest.checked)<=Date.parse(data.checked)&&
+    !(latest.revision===data.revision&&freshness(latest)>freshness(data)))))return
+  if(data?.fields&&!latest.fields)throw Error()
   if(data&&tabs.some(btn=>data[btn.dataset.list].length&&!latest[btn.dataset.list].length))throw Error()
   const refresh=()=>{
    const active=Array.from(list.querySelectorAll('button')).indexOf(document.activeElement)
