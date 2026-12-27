@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340">
+  <defs>
+    <radialGradient id="sky" cx=".48" cy=".38" r=".64">
+      <stop stop-color="#c65c36"/><stop offset=".52" stop-color="#713328"/><stop offset="1" stop-color="#291821"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".78" y2="1">
+      <stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#ffb37c"/><stop offset="1" stop-color="#e24d33"/>
+    </linearGradient>
+    <linearGradient id="stock" x2=".22" y2="1">
+      <stop stop-color="#fff6e4"/><stop offset="1" stop-color="#cea489"/>
+    </linearGradient>
+    <linearGradient id="seven" x2=".2" y2="1">
+      <stop stop-color="#ff8452"/><stop offset=".4" stop-color="#fa4b20"/><stop offset="1" stop-color="#c02816"/>
+    </linearGradient>
+    <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M0 0V5" stroke="#ffe4bd" stroke-width="1.1"/>
+    </pattern>
+    <pattern id="body" width="32" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 2H32" stroke="#854e45" stroke-width="2.4"/>
+    </pattern>
+    <g id="folio">
+      <path fill="#2b0e17" opacity=".48" d="M4 7H204V253H4z"/>
+      <path fill="url(#stock)" d="M0 0H200V246H0z"/>
+      <path fill="#573333" d="M19 20H101V27H19zM19 34H174V36H19z"/>
+      <path fill="url(#body)" d="M19 53H178V118H19zM19 135H178V206H19z"/>
+      <path fill="#642d28" d="M19 211H80V214H19z"/>
+      <path fill="#c34427" d="M168 14H179V26H168z"/>
+    </g>
+    <path id="glyph" d="M-111-116H106V-71L-2 126H-86L22-59H-111Z"/>
+    <path id="cross" d="M-8 0H8M0-8V8" stroke="#ffd8aa" stroke-width="1.2"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H840V340H0z"/>
+  <path fill="url(#lines)" opacity=".2" d="M0 0H315L64 340H0zM840 0H769L519 340H840z"/>
+  <g transform="translate(420 165)" fill="none" stroke="#ffc28a">
+    <circle r="294" opacity=".3"/><circle r="278" opacity=".5" stroke-dasharray="1 6" stroke-width="8"/>
+    <circle r="254" opacity=".32"/><circle r="245" opacity=".27"/>
+    <circle r="222" fill="url(#rim)" stroke="none"/>
+    <circle r="216" stroke="#8a2c19" stroke-dasharray="1 3" opacity=".5"/>
+    <path d="M-420 0H420M0-180V180" opacity=".46"/>
+    <use href="#cross" x="-338"/><use href="#cross" x="338"/>
+  </g>
+  <g transform="translate(420 168)">
+    <use href="#folio" transform="rotate(-19) translate(-163 -119)"/>
+    <use href="#folio" transform="rotate(17) translate(-38 -114)"/>
+    <g transform="rotate(-5)">
+      <path d="M-120-132H122V140H-120Z" fill="#442222" opacity=".38"/>
+      <path d="M-129-143H94L129-108V136H-129Z" fill="#ffefd3"/>
+      <path d="M94-143V-108H129Z" fill="#e3b080"/>
+      <path d="M-111-123H67M-111 117H109" stroke="#ba8068" stroke-width="1.5"/>
+      <g transform="translate(3 -4) scale(.92)">
+        <use href="#glyph" fill="#471f23" transform="translate(14 12)"/>
+        <path d="M106-116L120-104V-59L12 138L-2 126L106-71ZM-111-59L-97-47H15L22-59Z" fill="#8d2516"/>
+        <use href="#glyph" fill="url(#seven)"/>
+        <path d="M-111-116H106L22-59H-111Z" fill="#ff7240"/>
+        <path d="M22-59L106-116L62-41Z" fill="#e63615"/>
+        <path d="M-86 126L22-59L62-41Z" fill="#ed3816"/>
+        <path d="M-111-115H103M-85 125L22-59H-111" fill="none" stroke="#ff9b6d" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340">
+  <defs>
+    <radialGradient id="sky" cx=".5" cy=".42" r=".67">
+      <stop stop-color="#147782"/><stop offset=".55" stop-color="#094058"/><stop offset="1" stop-color="#071927"/>
+    </radialGradient>
+    <linearGradient id="metal" x2=".85" y2="1">
+      <stop stop-color="#ddfff5"/><stop offset=".26" stop-color="#54879b"/><stop offset=".5" stop-color="#162634"/><stop offset=".74" stop-color="#457280"/><stop offset="1" stop-color="#89d3d9"/>
+    </linearGradient>
+    <linearGradient id="foil" x2="1" y2=".32">
+      <stop stop-color="#8bf9eb"/><stop offset=".42" stop-color="#406776"/><stop offset="1" stop-color="#101d2e"/>
+    </linearGradient>
+    <linearGradient id="stream">
+      <stop stop-color="#386cfc" stop-opacity=".1"/><stop offset=".3" stop-color="#7cefff"/>
+      <stop offset=".66" stop-color="#adffe3"/><stop offset="1" stop-color="#33eeff" stop-opacity=".22"/>
+    </linearGradient>
+    <pattern id="board" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r=".95" fill="#affffa" opacity=".55"/>
+    </pattern>
+    <pattern id="contact" width="6" height="12" patternUnits="userSpaceOnUse">
+      <path fill="#fcc776" d="M0 0H4V12H0z"/>
+    </pattern>
+    <pattern id="sink" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path stroke="#a2dcdd" stroke-width="2" d="M0 0V6"/>
+    </pattern>
+    <path id="blade" fill="url(#foil)" stroke="#80d7de" stroke-width=".65" d="M-5-15Q-23-30-11-68Q3-73 20-67Q-7-43 4-13Z"/>
+    <g id="fan">
+      <circle r="84" fill="#071322" stroke="url(#metal)" stroke-width="4"/>
+      <circle r="77" stroke="#60bbb6" stroke-dasharray="1 4" stroke-width="3" fill="none"/>
+      <use href="#blade" transform="rotate(0.00)"/>
+      <use href="#blade" transform="rotate(27.69)"/>
+      <use href="#blade" transform="rotate(55.38)"/>
+      <use href="#blade" transform="rotate(83.08)"/>
+      <use href="#blade" transform="rotate(110.77)"/>
+      <use href="#blade" transform="rotate(138.46)"/>
+      <use href="#blade" transform="rotate(166.15)"/>
+      <use href="#blade" transform="rotate(193.85)"/>
+      <use href="#blade" transform="rotate(221.54)"/>
+      <use href="#blade" transform="rotate(249.23)"/>
+      <use href="#blade" transform="rotate(276.92)"/>
+      <use href="#blade" transform="rotate(304.62)"/>
+      <use href="#blade" transform="rotate(332.31)"/>
+      <circle r="24" fill="url(#metal)"/><circle r="21" fill="#0a2032"/>
+      <path fill="#bdfff1" d="M0-14Q2-1 14 0Q2 1 0 14Q-2 1-14 0Q-2-1 0-14Z"/>
+    </g>
+    <path id="ray" d="M-30 0H202L277 49H567L659-8H884"/>
+    <path id="star" d="M0-27Q1-1 24 0Q1 1 0 27Q-1 1-24 0Q-1-1 0-27Z" fill="#e1fff4"/>
+  </defs>
+  <path d="M0 0H840V340H0z" fill="url(#sky)"/>
+  <path d="M0 0H840V340H0z" fill="url(#board)" opacity=".5"/>
+  <g transform="rotate(-7 420 170)" stroke="url(#stream)" fill="none">
+    <use href="#ray" y="56" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="65" stroke-width="3" opacity="1"/>
+    <use href="#ray" y="74" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="83" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="108" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="119" stroke-width="3" opacity="1"/>
+    <use href="#ray" y="123" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="148" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="157" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="169" stroke-width="3" opacity="1"/>
+    <use href="#ray" y="182" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="195" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="215" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="224" stroke-width="3" opacity="1"/>
+    <use href="#ray" y="246" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="255" stroke-width="1" opacity="0.52"/>
+    <use href="#ray" y="264" stroke-width="1" opacity="0.52"/>
+    <path d="M-10 162H278M573 136H850M28 229H340M482 208H810" stroke-width="6"/>
+  </g>
+  <g transform="translate(420 161) rotate(-7)">
+    <path fill="#03101f" opacity=".47" d="M-235-88H206L244-51V100L212 126H-236Z"/>
+    <path fill="#142b39" d="M-219-101H187L226-69V91L202 118H-218Z"/>
+    <path fill="url(#sink)" d="M-205 84H198V112H-205z"/>
+    <path fill="#2a4650" d="M-167 112H51V130H-167z"/>
+    <path fill="url(#contact)" d="M-163 118H-135V130H-163zM-128 118H47V130H-128z"/>
+    <path fill="url(#metal)" d="M-241-120H-216V120H-230V-112H-241z"/>
+    <path fill="url(#metal)" stroke="#bef4f4" stroke-width="1.6" d="M-220-99H190L226-65V60L193 97H-220Z"/>
+    <path fill="#101f2e" d="M-205-91H-58L15-53L78-91H181L210-61V57L178 87H78L9 53L-63 87H-205Z"/>
+    <path d="M-214-96L-122-94L-211-41ZM217 52L191 84L114 91Z" fill="#82f8cf"/>
+    <use href="#fan" x="-105"/><use href="#fan" x="103"/>
+    <path d="M-33-87L14-52L-10-9L40-86L-12-62ZM-33 81L-2 39L-14 70L40 87Z" fill="#9bd9d7"/>
+    <path d="M-6 76L3 58M2 78L11 61M10 80L19 64" stroke="#76f8d2" stroke-width="3"/>
+    <path d="M-218-98H190" stroke="#d9fff9" stroke-width="3"/>
+    <use href="#star" x="182" y="-98"/>
+  </g>
+  <use href="#star" transform="translate(133 195) scale(.55)"/>
+  <use href="#star" transform="translate(720 98) scale(.74)"/>
+</svg>
