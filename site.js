@@ -7,6 +7,8 @@ function rotate(nodes,active){
  nodes.forEach((el,n)=>el.hidden=n!==active)
 }
 if(one('.stage')){
+ const reading=one('.reading-desk[data-until]')
+ if(reading&&Date.now()>=Date.parse(reading.dataset.until))reading.hidden=true
  let slide=0,idx=0
  const panels=all('[data-cover]'),buttons=all('[data-select]'),news=all('.moving')
  function show(n){

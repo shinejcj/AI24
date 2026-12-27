@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="540" viewBox="0 0 1200 540" role="img">
+<title>Qwen3.6 — 27B / 35B-A3B</title>
+<defs>
+ <pattern id="grid" width="96" height="56" patternUnits="userSpaceOnUse"><path d="M0 28 48 0l48 28-48 28Z" fill="none" stroke="#8079c2" stroke-width="1"/></pattern>
+ <pattern id="ports" width="14" height="32" patternUnits="userSpaceOnUse"><path d="M2 0v32" stroke="currentColor" stroke-width="5"/></pattern>
+ <linearGradient id="frame" x1="0" y1=".4" x2=".86" y2=".9"><stop stop-color="#e7f9ff"/><stop offset=".18" stop-color="#7788aa"/><stop offset=".52" stop-color="#273051"/><stop offset=".85" stop-color="#9cb8d2"/><stop offset="1" stop-color="#c1d1de"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#4c399b"/><stop offset="1" stop-color="#0f1025"/></radialGradient>
+ <g id="mount">
+  <path d="M-227-53v-31l221-75L228-53v32L10 104Z" fill="#0e0d22" stroke="#090b17" stroke-width="12"/>
+  <path d="m-227-66 237 124 218-113v33L10 107-227-20Z" fill="currentColor" opacity=".76"/>
+  <path d="m-227-54 237 124 218-113m-455 2L10 84l218-113" fill="none" stroke="#11132d" stroke-width="6"/>
+  <path d="M-227-67-10-191 227-67 10 61Z" fill="#27224b" stroke="currentColor" stroke-width="6"/>
+  <path d="M-190-66-9-166 188-65 10 38Z" fill="#0c0c1a" stroke="url(#frame)" stroke-width="12"/>
+  <path d="M-161-67-9-151 160-65 9 21Z" fill="currentColor" opacity=".21"/>
+ </g>
+ <g id="die">
+  <use xlink:href="#mount" y="63" opacity=".58"/>
+  <use xlink:href="#mount"/>
+  <path d="m-192-67 180-105 203 106M-208-57 9 58 206-55" stroke="#fbffff" stroke-width="3" fill="none"/>
+  <path d="M-173-17h336v132h-336z" fill="#0c0d26" stroke="#0c0d26" stroke-width="12"/>
+  <rect x="-181" y="-137" width="362" height="229" rx="18" fill="url(#frame)"/>
+  <rect x="-175" y="-131" width="350" height="216" rx="14" fill="#0a0c1a"/>
+  <rect x="-160" y="-116" width="320" height="186" rx="4" fill="currentColor"/>
+  <path d="M-141-88h18m-9-9v18M120 43h18m-9-9v18M-141 43h47m201-131h31" stroke="#151327" stroke-width="3"/>
+  <text y="-68" text-anchor="middle" fill="#161530" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="4">QWEN 3.6</text>
+ </g>
+ <g id="traces" stroke="currentColor" stroke-width="3" fill="none">
+  <path d="M-25 12 224 154l191-110h110l100-58M-20 28l244 142L411 62h125l120-70M147 500l118-67v-76l170-99 149 87 97-56M-40 362l92-54h92l117-69M-49 387l104-61h101l115-66M388 528V378l43-26h56l118 67"/>
+  <g fill="currentColor"><circle cx="486" cy="352" r="6"/><circle cx="59" cy="308" r="6"/><circle cx="535" cy="62" r="6"/></g>
+ </g>
+</defs>
+<rect width="1200" height="540" fill="url(#light)"/>
+<rect width="1200" height="540" fill="url(#grid)" opacity=".45"/>
+<use xlink:href="#traces" color="#a098ff" opacity=".63"/>
+<use xlink:href="#traces" color="#77f5e4" transform="translate(1200) scale(-1 1)" opacity=".65"/>
+<g transform="translate(335 245) rotate(-9)">
+ <use xlink:href="#die" color="#a59bff"/>
+ <text text-anchor="middle" fill="#14122f" font-family="Arial,sans-serif" font-weight="900" font-size="107" letter-spacing="-4" y="29">27B</text>
+</g>
+<g transform="translate(865 245) rotate(9)">
+ <use xlink:href="#die" color="#7af3dd"/>
+ <text text-anchor="middle" fill="#14122f" font-family="Arial,sans-serif" font-weight="900" font-size="71" letter-spacing="-3" y="18">35B-A3B</text>
+</g>
+</svg>
