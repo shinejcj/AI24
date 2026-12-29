@@ -11,6 +11,42 @@ if(one('.stage')){
  if(reading&&Date.now()>=Date.parse(reading.dataset.until))reading.hidden=true
  let slide=0,idx=0
  const panels=all('[data-cover]'),buttons=all('[data-select]'),news=all('.moving')
+ idx=Math.max(0,news.findIndex(el=>!el.hidden))
+ // 열린 탭에서는 읽던 위치와 선택한 기사를 유지하고, 확인한 새 기사만 속보 줄에 표시한다.
+ const wire=one('.wireitems[data-issued]')
+ if(wire){
+  let checked=Date.now(),busy=false,issued=Date.parse(wire.dataset.issued)
+  const base=new URL(document.body.dataset.root,location.origin)
+  const checkEdition=async()=>{
+   if(busy||document.hidden||!navigator.onLine||Date.now()-checked<120000||!Number.isFinite(issued))return
+   checked=Date.now()
+   busy=true
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000)
+   try{
+    const r=await fetch(new URL('rss.xml',base),{cache:'no-cache',redirect:'error',credentials:'omit',signal:controller.signal})
+    if(!r.ok)return
+    const xml=await r.text()
+    if(xml.length>1000000||/<!DOCTYPE/i.test(xml))return
+    const doc=new DOMParser().parseFromString(xml,'application/xml')
+    if(doc.querySelector('parsererror'))return
+    const item=doc.querySelector('rss > channel > item')
+    const url=new URL(item.querySelector('link').textContent)
+    const time=Date.parse(item.querySelector('pubDate').textContent)
+    const title=item.querySelector('title').textContent.trim()
+    if(!title||title.length>130||!Number.isFinite(time)||time<=issued||time>Date.now()+300000||
+       !url.href.startsWith(base.href)||!/^news\/(?:desk-[a-f0-9]{18}|terms-[a-f0-9]{24}|brief-[a-z0-9-]+)\/$/.test(url.href.slice(base.href.length))||
+       url.pathname===wire.dataset.newest||wire.contains(document.activeElement))return
+    const fresh=one('#live-headline')||document.createElement('a')
+    fresh.id='live-headline';fresh.className='moving';fresh.href=url.pathname
+    fresh.textContent='새 기사 · '+title
+    if(!fresh.isConnected){wire.prepend(fresh);news.unshift(fresh)}
+    idx=0;rotate(news,0);issued=time
+   }catch{}finally{clearTimeout(timer);busy=false}
+  }
+  setInterval(checkEdition,120000)
+  document.addEventListener('visibilitychange',checkEdition)
+  window.addEventListener('pageshow',checkEdition)
+ }
  function show(n){
   slide=(panels.length+n)%panels.length
   rotate(panels,slide)
