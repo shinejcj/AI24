@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+ <defs>
+  <radialGradient id="night" cx=".64" cy=".3" r=".78">
+   <stop stop-color="#243e77"/><stop offset=".56" stop-color="#0e1c3f"/><stop offset="1" stop-color="#040817"/>
+  </radialGradient>
+  <radialGradient id="flare">
+   <stop stop-color="#ffbb45"/><stop offset=".32" stop-color="#ff6c19" stop-opacity=".88"/><stop offset=".53" stop-color="#ff4b15" stop-opacity=".21"/><stop offset="1" stop-color="#ff3d0f" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="fire" cx=".62" cy=".46" r=".65">
+   <stop stop-color="#fffede"/><stop offset=".5" stop-color="#ffda61"/><stop offset=".77" stop-color="#ff8e26"/><stop offset="1" stop-color="#f4370c"/>
+  </radialGradient>
+  <radialGradient id="rock" cx=".06" cy=".67" r=".94">
+   <stop stop-color="#ce754a"/><stop offset=".12" stop-color="#603c42"/><stop offset=".34" stop-color="#25263e"/><stop offset=".76" stop-color="#10152d"/><stop offset=".96" stop-color="#243861"/><stop offset="1" stop-color="#669bdc"/>
+  </radialGradient>
+  <linearGradient id="rim" x2="1" y2=".2">
+   <stop stop-color="#fffef1"/><stop offset=".23" stop-color="#ff8d36"/><stop offset=".58" stop-color="#353658"/><stop offset="1" stop-color="#b5e8ff"/>
+  </linearGradient>
+  <pattern id="stars" width="374" height="273" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+   <path stroke="#a0c5fc" stroke-width="2" stroke-linecap="round" d="M34 71h.1m21 131h.1m87-61h.1m74 16h.1m72-139h.1m12 56h.1m29 137h.1M185 240h.1M371 2h.1"/>
+   <circle cx="104" cy="34" r="1.8" fill="#fff"/><circle cx="206" cy="96" r="1.3" fill="#ffb677"/>
+  </pattern>
+  <filter id="grain" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".033 .046" numOctaves="5" seed="97" result="noise"/>
+   <feColorMatrix in="noise" type="saturate" values="0"/>
+   <feComponentTransfer><feFuncR type="linear" slope="2" intercept="-.52"/><feFuncG type="linear" slope="2" intercept="-.52"/><feFuncB type="linear" slope="2" intercept="-.52"/></feComponentTransfer>
+   <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="plasma" x="-25%" y="-25%" width="150%" height="150%">
+   <feTurbulence baseFrequency=".042" numOctaves="4" seed="13" result="t"/>
+   <feDisplacementMap in="SourceGraphic" in2="t" scale="55" xChannelSelector="R" yChannelSelector="G"/>
+   <feGaussianBlur stdDeviation="2"/>
+  </filter>
+  <filter id="soft" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="10"/></filter>
+  <radialGradient id="glint">
+   <stop stop-color="#fff"/><stop offset=".24" stop-color="#fffcc6"/><stop offset="1" stop-color="#ffc37d" stop-opacity="0"/>
+  </radialGradient>
+ </defs>
+ <path fill="url(#night)" d="M0 0h1440v900H0z"/>
+ <path fill="url(#stars)" opacity=".58" d="M0 0h1440v900H0z"/>
+ <g fill="none" transform="rotate(-19 700 354)" stroke="#89b6f6">
+  <ellipse cx="700" cy="354" rx="868" ry="206" opacity=".31"/>
+  <ellipse cx="700" cy="354" rx="868" ry="225" stroke-dasharray="1 12" stroke-width="3" opacity=".36"/>
+  <ellipse cx="700" cy="354" rx="795" ry="383" opacity=".14"/>
+ </g>
+ <circle cx="580" cy="354" r="601" fill="url(#flare)"/>
+ <g transform="translate(580 354)">
+  <circle r="239" fill="none" stroke="#ff7219" stroke-width="28" filter="url(#plasma)"/>
+  <circle r="235" fill="url(#fire)" stroke="#fff597" stroke-width="5"/>
+  <circle r="232" filter="url(#grain)" opacity=".67" style="mix-blend-mode:overlay"/>
+  <circle r="231" fill="none" stroke="#fff699" stroke-width="7" filter="url(#plasma)" opacity=".73"/>
+  <g fill="none" stroke="#ffa034" stroke-width="3">
+   <path d="M-224-69C-277-84-281-174-177-153M-242-63C-285-93-254-177-192-134M-85 216C-74 282-2 265 26 224"/>
+  </g>
+ </g>
+ <g transform="translate(831 320)">
+  <circle r="219" fill="none" stroke="#94ceff" stroke-width="7" filter="url(#soft)" opacity=".58"/>
+  <circle r="219" fill="url(#rock)" stroke="url(#rim)" stroke-width="3"/>
+  <circle r="217" filter="url(#grain)" opacity=".74" style="mix-blend-mode:soft-light"/>
+  <g fill="#070e21" opacity=".21">
+   <ellipse cx="97" cy="-63" rx="46" ry="53"/><circle cx="34" cy="-22" r="22"/><circle cx="-24" cy="-119" r="31"/>
+   <ellipse cx="-123" cy="13" rx="33" ry="40"/><circle cx="-96" cy="81" r="17"/><ellipse cx="-46" cy="142" rx="45" ry="31"/>
+  </g>
+  <path d="M-108-190A219 219 0 0 0-47 214" fill="none" stroke="#ffde99" stroke-width="17" filter="url(#soft)"/>
+  <path d="M-108-190A219 219 0 0 0-47 214" fill="none" stroke="#fffcd8" stroke-width="4"/>
+ </g>
+ <g transform="translate(692 151) rotate(-15)">
+  <circle r="66" fill="url(#glint)"/><ellipse rx="194" ry="4" fill="url(#glint)"/><ellipse rx="3" ry="87" fill="url(#glint)"/>
+ </g>
+ <path d="M198 311l2 10 11 2-11 2-2 11-2-11-11-2 11-2zm979-195 2 13 13 2-13 2-2 13-2-13-13-2 13-2z" fill="#fff7de"/>
+</svg>
