@@ -15,11 +15,15 @@ if(one('.stage')){
  // 열린 탭에서는 읽던 위치와 선택한 기사를 유지하고, 확인한 새 기사만 속보 줄에 표시한다.
  const wire=one('.wireitems[data-issued]')
  if(wire){
-  let checked=Date.now(),busy=false,issued=Date.parse(wire.dataset.issued)
+  let nextCheck=Date.now()+120000,retry,busy=false,issued=Date.parse(wire.dataset.issued)
   const base=new URL(document.body.dataset.root,location.origin)
   const checkEdition=async()=>{
-   if(busy||document.hidden||!navigator.onLine||Date.now()-checked<120000||!Number.isFinite(issued))return
-   checked=Date.now()
+   if(busy||document.hidden||!navigator.onLine||!Number.isFinite(issued))return
+   clearTimeout(retry)
+   const left=nextCheck-Date.now()
+   if(left>0){retry=setTimeout(checkEdition,left);return}
+   nextCheck=Date.now()+120000
+   retry=setTimeout(checkEdition,120000)
    busy=true
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000)
    try{
@@ -36,6 +40,24 @@ if(one('.stage')){
     if(!title||title.length>130||!Number.isFinite(time)||time<=issued||time>Date.now()+300000||
        !url.href.startsWith(base.href)||!/^news\/(?:desk-[a-f0-9]{18}|terms-[a-f0-9]{24}|brief-[a-z0-9-]+)\/$/.test(url.href.slice(base.href.length))||
        url.pathname===wire.dataset.newest||wire.contains(document.activeElement))return
+    const latest=one('.chronicle')
+    if(document.hidden||latest?.contains(document.activeElement))return
+    const date=new Date(time)
+    const stamp=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(date)
+    const label=one('.wiredate')
+    if(label)label.textContent='기사 갱신 '+stamp
+    // 대표 기사를 읽는 위치는 유지하고 새 송고만 최신난에 옮긴다. RSS의 마크업은 삽입하지 않는다.
+    const entries=all('.chronicle a.statement')
+    if(entries.length&&!entries.some(a=>a.pathname===url.pathname)){
+     const headline=document.createElement('a'),info=document.createElement('div')
+     const tag=document.createElement('b'),clock=document.createElement('time'),text=document.createElement('h3')
+     headline.className='statement';headline.href=url.pathname
+     tag.textContent='새 기사';text.textContent=title;clock.dateTime=date.toISOString()
+     clock.textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date)
+     info.append(tag,clock);headline.append(info,text)
+     entries[0].before(headline);entries.at(-1).remove()
+    }
+    wire.dataset.issued=date.toISOString();wire.dataset.newest=url.pathname
     const fresh=one('#live-headline')||document.createElement('a')
     fresh.id='live-headline';fresh.className='moving';fresh.href=url.pathname
     fresh.textContent='새 기사 · '+title
@@ -43,7 +65,8 @@ if(one('.stage')){
     idx=0;rotate(news,0);issued=time
    }catch{}finally{clearTimeout(timer);busy=false}
   }
-  setInterval(checkEdition,120000)
+  retry=setTimeout(checkEdition,120000)
+  window.addEventListener('online',checkEdition)
   document.addEventListener('visibilitychange',checkEdition)
   window.addEventListener('pageshow',checkEdition)
  }
